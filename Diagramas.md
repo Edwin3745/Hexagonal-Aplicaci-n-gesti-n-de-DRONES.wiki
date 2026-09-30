@@ -4,7 +4,7 @@
 
 ## 1. Arquitectura hexagonal
 
-<img width="1518" height="842" alt="Diagrama sin título-Arquitectura hexagonal drawio" src="https://github.com/user-attachments/assets/b6949740-d828-42a9-8347-db1270f7628b" />
+<img width="900" height="499" alt="Diagrama sin título-Arquitectura hexagonal drawio" src="https://github.com/user-attachments/assets/b6949740-d828-42a9-8347-db1270f7628b" />
 
 **Cómo leerlo**
 
