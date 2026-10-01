@@ -24,6 +24,9 @@ Wiki del proyecto **Gestión de Drones**, migrado de una arquitectura **MVC** a 
 | [Glosario](Glosario) | Términos usados en la wiki |
 
 ---
+## Video Funcionalidad de la aplicación
+
+https://youtu.be/76qKDAMZRt0
 
 ## Resumen del proyecto
 
