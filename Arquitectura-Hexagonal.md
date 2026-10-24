@@ -43,4 +43,4 @@ Reglas que se respetan:
 - Se puede probar la lógica con un repositorio falso, sin base de datos.
 - La interfaz JavaFX puede reemplazarse (consola, web) sin cambiar los casos de uso.
 
-Ver también: [Diagramas](Diagramas) · [Capas y Componentes](Capas-y-Componentes)
+Ver también: [Diagramas](Diagramas) 
