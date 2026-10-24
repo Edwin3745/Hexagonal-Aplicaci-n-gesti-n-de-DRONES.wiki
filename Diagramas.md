@@ -96,5 +96,5 @@ Los observadores se pueden registrar y eliminar dinámicamente, y cada notificac
 
 `FlightStatusObserver` recibe el clima como observador y se lo entrega a la cadena de responsabilidad. De esa forma, cada vez que llega una actualización, el dron suscrito informa si el clima es apto o no para volar.
 
-> Para ver el funcionamiento en la aplicación, con capturas de la consulta del clima y de la suscripción de drones, revisa la página [Demostración del flujo]Demostración del flujo aplicación
+> Para ver el funcionamiento en la aplicación, con capturas de la consulta del clima y de la suscripción de drones, revisa la página [Demostración del flujo] Demostración del flujo aplicación
 
