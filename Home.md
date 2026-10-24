@@ -2,7 +2,7 @@
 
 Wiki del proyecto **Gestión de Drones**, migrado de una arquitectura **MVC** a una **arquitectura hexagonal** (puertos y adaptadores), e integrado con una **API meteorológica externa** mediante los patrones **Observer** y **Chain of Responsibility**.
 
-> **Materia:** INGENIERIA DE SOFTWARE 2 · **Institución:** POLITECNICO GRANCOLOMBIANO
+> **Materia:** INGENIERIA DE SOFTWARE 2 · **Institución:** POLITÉCNICO GRANCOLOMBIANO
 > **Integrantes:** Edwin Reyes, Darikson Camargo
 
 ---
