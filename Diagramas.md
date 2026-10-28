@@ -157,8 +157,6 @@ Para cambiar la forma de calcular no se modifica el servicio: basta con entregar
 
 
 
-Siguiente: [[Demostración del flujo aplicación]]
-
 > Para ver el funcionamiento en la aplicación, con capturas de la consulta del clima y de la suscripción de drones, revisa la página [[Demostración del flujo aplicación]].
 
 
