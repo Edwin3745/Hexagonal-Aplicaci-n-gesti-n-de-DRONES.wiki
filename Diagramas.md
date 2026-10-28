@@ -96,6 +96,69 @@ Los observadores se pueden registrar y eliminar dinámicamente, y cada notificac
 
 `FlightStatusObserver` recibe el clima como observador y se lo entrega a la cadena de responsabilidad. De esa forma, cada vez que llega una actualización, el dron suscrito informa si el clima es apto o no para volar.
 
+## 5. Arquitectura hexagonal con patrones Strategy y Command
+
+<img width="1000" height="459" alt="arquitectura_hexagonal_actualizada" src="https://github.com/user-attachments/assets/e1a91ffa-9fc9-4bf8-9d66-4e835149d0f0" />
+
+Esta versión agrega a la arquitectura los patrones **Strategy** (cálculo de consumo del dron) y **Command** (programación y ejecución de misiones). La interfaz tiene ahora tres secciones: **Clima** (Observer), **Consumo** (Strategy) y **Misión** (Command).
+
+| Elemento nuevo | Capa | Descripción |
+|---|---|---|
+| `CalcularConsumoUseCase` | Aplicación (`puerto.entrada.consumo`) | Puerto de entrada para calcular el consumo de un dron |
+| `ProgramarMisionUseCase` | Aplicación (`puerto.entrada.mision`) | Puerto de entrada para programar tareas y ejecutar la misión |
+| `CalcularConsumoServicio` | Aplicación (`servicio.consumo`) | Rol *Context* del Strategy: mantiene la estrategia elegida y delega el cálculo |
+| `ProgramadorTareas` | Aplicación (`servicio.mision`) | Rol *Invoker* del Command: guarda la cola de comandos y los ejecuta |
+| `DroneOperacionService` | Aplicación (`servicio.mision`) | Rol *Receiver* del Command: ejecuta las operaciones sobre el dron |
+| `ConsumoStrategy` y estrategias | Dominio (`dominio.strategy`) | Algoritmos intercambiables de consumo |
+| `DroneCommand` y comandos | Dominio (`dominio.command`) | Tareas encapsuladas como objetos |
+| `RutaPort`, `DistanciaPort` | Aplicación (`puerto.salida.ruta`) | Puertos de salida para la ruta y la distancia |
+| `JsonRutaLoader`, `HaversineUtil` | Infraestructura (`loader`, `util`) | Adaptadores de salida: leen `ruta.json` (origen y destino) y calculan la distancia |
+
+**Cambios en el adaptador de entrada**
+
+`DronAdaptador` (rol *Client*) expone ahora tres operaciones nuevas, además de las del clima:
+
+| Operación | Patrón | Descripción |
+|---|---|---|
+| `calcularConsumo(dron, estrategia)` | Strategy | Calcula el consumo con la estrategia elegida |
+| `programarTarea(comando)` | Command | Agrega un comando a la cola de la misión |
+| `ejecutarMision()` | Command | Ejecuta en orden todos los comandos programados |
+
+`AppDron` sigue siendo el punto de composición: crea e inyecta los adaptadores, los servicios, las estrategias y los comandos.
+
+> Las flechas y los colores nuevos de la leyenda identifican los patrones agregados: **Strategy** y **Command**. Lo existente (Observer, Chain of Responsibility y CRUD) conserva su notación.
+
+
+## 6. Diagrama de Dominio: patrones Strategy y Command
+
+<img width="1000" height=" 698 " alt="Diagrama sin título" src="https://github.com/user-attachments/assets/1aae2af0-0210-4468-9fa2-5e2383240860" />
+
+El diagrama de dominio incorpora los paquetes `dominio.strategy` y `dominio.command`. Ambos contienen solo reglas y contratos del negocio; los servicios que los usan (`CalcularConsumoServicio`, `ProgramadorTareas`, `DroneOperacionService`) están **fuera del dominio**, en la capa de aplicación.
+
+### Patrón Strategy (paquete `dominio.strategy`)
+
+**Cómo leerlo**
+
+| Clase | Rol en el patrón |
+|---|---|
+| `ConsumoStrategy` | *Strategy*: interfaz que define el cálculo de consumo de un dron |
+| `AhorroStrategy` | Estrategia que prioriza el ahorro de energía |
+| `NormalStrategy` | Estrategia de consumo estándar |
+| `AltoRendimientoStrategy` | Estrategia que prioriza el rendimiento |
+| `PuntoGeografico` | Objeto de valor con latitud y longitud |
+
+**Flujo del Strategy**
+
+```
+Elegir estrategia → CalcularConsumoServicio (Context) → ConsumoStrategy.calcularConsumo(dron, ...) → consumo
+```
+
+Para cambiar la forma de calcular no se modifica el servicio: basta con entregarle otra estrategia.
+
+
+
+Siguiente: [[Demostración del flujo aplicación]]
+
 > Para ver el funcionamiento en la aplicación, con capturas de la consulta del clima y de la suscripción de drones, revisa la página [[Demostración del flujo aplicación]].
 
 
