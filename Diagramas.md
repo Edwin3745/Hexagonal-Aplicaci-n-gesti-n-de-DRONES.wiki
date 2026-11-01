@@ -131,7 +131,7 @@ Esta versión agrega a la arquitectura los patrones **Strategy** (cálculo de co
 
 ## 6. Diagrama de Dominio: patrones Strategy y Command
 
-<img width="1000" height=" 698 " alt="Diagrama sin título" src="https://github.com/user-attachments/assets/1aae2af0-0210-4468-9fa2-5e2383240860" />
+<img width="1000" height="698" alt="ISW2-Diagrama de dominio drawio" src="https://github.com/user-attachments/assets/d8a7a069-24ea-4d11-a70e-f4c0486c25f3" />
 
 El diagrama de dominio incorpora los paquetes `dominio.strategy` y `dominio.command`. Ambos contienen solo reglas y contratos del negocio; los servicios que los usan (`CalcularConsumoServicio`, `ProgramadorTareas`, `DroneOperacionService`) están **fuera del dominio**, en la capa de aplicación.
 
