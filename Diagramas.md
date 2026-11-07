@@ -155,9 +155,70 @@ Elegir estrategia → CalcularConsumoServicio (Context) → ConsumoStrategy.calc
 
 Para cambiar la forma de calcular no se modifica el servicio: basta con entregarle otra estrategia.
 
+## 7. Diagrama de Dominio: patrón State
+<img width="2532" height="1257" alt="ISW2-Arquitectura hexagonal drawio" src="https://github.com/user-attachments/assets/c5b94f1f-3a5d-493c-9948-c0dee0888da8" />
 
 
 > Para ver el funcionamiento en la aplicación, con capturas de la consulta del clima y de la suscripción de drones, revisa la página [[Demostración del flujo aplicación]].
+
+El State se agrega respetando las capas de la arquitectura hexagonal: la vista no conoce los estados, el servicio no decide las transiciones y el dominio no depende de JavaFX, de la base de datos ni de ninguna otra capa.
+
+**Cómo leerlo**
+
+| Capa | Paquete | Clase | Responsabilidad |
+|---|---|---|---|
+| Vista | `infraestructura.ui` | `DronTecnologia` + `DrownView.fxml` | Sección **Estado (State)** con 5 botones y columna **Estado** en la tabla |
+| Adaptador de entrada | `infraestructura.ui` | `DronAdaptador` | `encenderDron`, `apagarDron`, `despegarDron`, `aterrizarDron`, `finalizarAterrizaje`, `estadoDe` |
+| Puerto de entrada | `aplicacion.puerto.entrada.state` | `ManageDroneStateUseCase` | Contrato de las operaciones de estado y `consultarEstado` |
+| Servicio | `aplicacion.servicio.state` | `DroneStateService` | Guarda un `DroneContext` por id de dron (en memoria) y traduce los rechazos a `OperacionFallidaException` |
+| Dominio | `dominio.state` | `DroneContext`, `DroneState` y los 4 estados | Reglas del ciclo operativo |
+| Composición | `infraestructura.ui` | `AppDron` | Crea `DroneStateService` y lo inyecta al adaptador |
+
+**Flujo entre capas**
+
+```
+DronTecnologia → DronAdaptador → ManageDroneStateUseCase → DroneStateService → DroneContext → DroneState
+```
+
+El estado se guarda en memoria por **id** del dron: aunque la tabla se recargue desde la base de datos, cada dron conserva su estado mientras la aplicación esté abierta. No se modificó la base de datos ni el `DronRepository`.
+
+## 8. Diagrama de Dominio: patrón State
+
+<img width="3183" height="2432" alt="ISW2-Diagrama de dominio drawio" src="https://github.com/user-attachments/assets/91345eff-e654-41b7-a331-e858870aa7f3" />
+El diagrama de dominio incorpora el paquete `dominio.state`. Contiene el contexto, la interfaz y los cuatro estados operativos del dron; el servicio que lo usa (`DroneStateService`) está **fuera del dominio**, en la capa de aplicación. La clase `Dron` **no se modifica**: el contexto `DroneContext` la envuelve (wrapper) y guarda su estado actual.
+
+### Patrón State (paquete `dominio.state`)
+
+**Cómo leerlo**
+
+| Clase | Rol en el patrón |
+|---|---|
+| `DroneContext` | *Context*: envuelve al `Dron`, guarda el estado actual y delega en él cada operación |
+| `DroneState` | *State*: interfaz con las operaciones `encender`, `apagar`, `despegar`, `aterrizar` y `finalizarAterrizaje` |
+| `OffState` | Estado APAGADO: solo permite encender |
+| `ReadyState` | Estado EN ESPERA: permite despegar o apagar |
+| `FlyingState` | Estado VOLANDO: solo permite iniciar el aterrizaje |
+| `LandingState` | Estado ATERRIZANDO: solo permite finalizar el aterrizaje |
+
+**Ciclo operativo**
+
+| Estado actual | Operación permitida | Nuevo estado |
+|---|---|---|
+| APAGADO | encender | EN ESPERA |
+| EN ESPERA | despegar | VOLANDO |
+| EN ESPERA | apagar | APAGADO |
+| VOLANDO | aterrizar | ATERRIZANDO |
+| ATERRIZANDO | finalizarAterrizaje | EN ESPERA |
+
+Cualquier otra operación es rechazada por el propio estado con un mensaje, por ejemplo: *"No se puede despegar un dron en estado APAGADO."*
+
+**Flujo del State**
+
+```
+Botón en la vista → DronAdaptador → DroneStateService → DroneContext.despegar() → estado.despegar(contexto) → contexto.setEstado(new FlyingState())
+```
+
+Todo dron inicia en APAGADO (`new DroneContext(dron)` arranca con `OffState`). El contexto no usa `if` ni `switch`: cada estado implementa todas las operaciones y decide si la permite (cambia el estado) o la rechaza (`IllegalStateException`). El servicio traduce ese rechazo a una alerta para el usuario, y la columna **Estado** de la tabla muestra siempre el estado actual.
 
 
 Siguiente: [[Demostración del flujo aplicación]]
