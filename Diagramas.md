@@ -156,7 +156,9 @@ Elegir estrategia → CalcularConsumoServicio (Context) → ConsumoStrategy.calc
 Para cambiar la forma de calcular no se modifica el servicio: basta con entregarle otra estrategia.
 
 ## 7. Diagrama de Dominio: patrón State
-<img width="2532" height="1257" alt="ISW2-Arquitectura hexagonal drawio" src="https://github.com/user-attachments/assets/c5b94f1f-3a5d-493c-9948-c0dee0888da8" />
+
+<img width="1677" height="838" alt="image" src="https://github.com/user-attachments/assets/47f06058-ded2-4339-8878-dc5fd91796c4" />
+
 
 
 > Para ver el funcionamiento en la aplicación, con capturas de la consulta del clima y de la suscripción de drones, revisa la página [[Demostración del flujo aplicación]].
@@ -184,7 +186,11 @@ El estado se guarda en memoria por **id** del dron: aunque la tabla se recargue 
 
 ## 8. Diagrama de Dominio: patrón State
 
-<img width="3183" height="2432" alt="ISW2-Diagrama de dominio drawio" src="https://github.com/user-attachments/assets/91345eff-e654-41b7-a331-e858870aa7f3" />
+<img width="1651" height="823" alt="image" src="https://github.com/user-attachments/assets/5da1fd08-295f-450f-a336-a1acb93a41f6" />
+
+<img width="708" height="770" alt="image" src="https://github.com/user-attachments/assets/0ff29a0a-ec3c-4af7-981b-eaa1cbcdd58b" />
+
+
 El diagrama de dominio incorpora el paquete `dominio.state`. Contiene el contexto, la interfaz y los cuatro estados operativos del dron; el servicio que lo usa (`DroneStateService`) está **fuera del dominio**, en la capa de aplicación. La clase `Dron` **no se modifica**: el contexto `DroneContext` la envuelve (wrapper) y guarda su estado actual.
 
 ### Patrón State (paquete `dominio.state`)
